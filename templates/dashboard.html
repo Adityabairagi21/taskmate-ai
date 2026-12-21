@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}TaskMate AI — Dashboard{% endblock %}
+{% block main %}
+<header class="topbar">
+  <button class="icon-btn d-lg-none" data-open-sidebar aria-label="Open menu"><i class="bi bi-list"></i></button>
+  <h1 class="topbar-title">Dashboard</h1>
+  <button class="btn-ghost" id="refreshBtn"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+</header>
+
+<section class="page-scroll">
+  <div class="page-column">
+    <div class="kpi-grid" id="kpis">
+      <div class="kpi"><span class="kpi-label"><i class="bi bi-chat-square-text"></i> Conversations</span><span class="kpi-value" data-k="conversations">–</span></div>
+      <div class="kpi"><span class="kpi-label"><i class="bi bi-tools"></i> Tools executed</span><span class="kpi-value" data-k="tools_executed">–</span><span class="kpi-sub" data-k="tool_success_rate"></span></div>
+      <div class="kpi"><span class="kpi-label"><i class="bi bi-check2-circle"></i> Tasks completed</span><span class="kpi-value" data-k="tasks_completed">–</span></div>
+      <div class="kpi"><span class="kpi-label"><i class="bi bi-hourglass-split"></i> Pending tasks</span><span class="kpi-value" data-k="tasks_pending">–</span></div>
+      <div class="kpi"><span class="kpi-label"><i class="bi bi-alarm"></i> Active reminders</span><span class="kpi-value" data-k="reminders_active">–</span></div>
+      <div class="kpi"><span class="kpi-label"><i class="bi bi-journal-text"></i> Notes</span><span class="kpi-value" data-k="notes">–</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Tool calls · last 7 days</h3>
+          <button class="link-btn" data-table-toggle="dailyTable">Table</button>
+        </div>
+        <div class="chart-box"><canvas id="dailyChart" aria-label="Tool calls per day, last 7 days" role="img"></canvas></div>
+        <table class="data-table" id="dailyTable" hidden></table>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Most used tools</h3>
+          <button class="link-btn" data-table-toggle="toolTable">Table</button>
+        </div>
+        <div class="chart-box"><canvas id="toolChart" aria-label="Number of calls per tool" role="img"></canvas></div>
+        <p class="empty-note" id="toolEmpty" hidden>No tools have run yet. Ask something in the chat.</p>
+        <table class="data-table" id="toolTable" hidden></table>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="panel">
+        <div class="panel-head"><h3>Recent activity</h3></div>
+        <ul class="activity-list" id="recentActivity"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Pending tasks</h3></div>
+        <ul class="activity-list" id="pendingTasks"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Upcoming reminders</h3></div>
+        <ul class="activity-list" id="upcomingReminders"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

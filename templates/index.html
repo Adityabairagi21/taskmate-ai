@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}TaskMate AI — Chat{% endblock %}
+{% block main %}
+<header class="topbar">
+  <button class="icon-btn d-lg-none" data-open-sidebar aria-label="Open menu"><i class="bi bi-list"></i></button>
+  <h1 class="topbar-title" id="chatTitle">New chat</h1>
+  <span class="model-pill" id="modelPill" title="Active model"><i class="bi bi-cpu"></i><span>…</span></span>
+  <button class="icon-btn" id="deleteChatBtn" title="Delete this conversation" aria-label="Delete this conversation" hidden>
+    <i class="bi bi-trash3"></i>
+  </button>
+</header>
+
+<section class="chat-scroll" id="chatScroll" aria-live="polite">
+  <div class="chat-column" id="chatColumn">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-mark"><img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="44" height="44"></div>
+      <h2>What can I help you get done?</h2>
+      <p>I pick the right tool, run it, and tell you what happened. Deletions always wait for your OK.</p>
+      <div class="suggestions" id="suggestions">
+        <button data-prompt="What's the weather in Indore right now, and will it rain this week?"><i class="bi bi-cloud-sun"></i><span>Weather in Indore</span><small>current + 3-day forecast</small></button>
+        <button data-prompt="Convert 250 USD to INR and also 100 EUR to GBP"><i class="bi bi-currency-exchange"></i><span>Convert currencies</span><small>two conversions at once</small></button>
+        <button data-prompt="Add a task called Complete Python Assignment due tomorrow"><i class="bi bi-check2-square"></i><span>Add a task</span><small>then try “set its priority to high”</small></button>
+        <button data-prompt="Remind me to call the bank tomorrow at 10:30 am"><i class="bi bi-alarm"></i><span>Set a reminder</span><small>saved with IST time</small></button>
+        <button data-prompt="How many days until 26 January 2027, and what weekday is it?"><i class="bi bi-calendar3"></i><span>Days until a date</span><small>date maths</small></button>
+        <button data-prompt="Search the web for what an LPU is and give me the sources"><i class="bi bi-globe2"></i><span>Search the web</span><small>with source links</small></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="composer-wrap">
+  <form class="composer" id="composer" autocomplete="off">
+    <textarea id="messageInput" rows="1" maxlength="4000" placeholder="Ask TaskMate anything…" aria-label="Message"></textarea>
+    <button type="submit" class="send-btn" id="sendBtn" aria-label="Send" disabled><i class="bi bi-arrow-up"></i></button>
+  </form>
+  <p class="composer-hint">Enter to send · Shift+Enter for a new line · Tools run for real: tasks, notes and reminders are saved.</p>
+</footer>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="{{ url_for('static', filename='js/tool_cards.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

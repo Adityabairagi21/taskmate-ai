@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}TaskMate AI — Settings{% endblock %}
+{% block main %}
+<header class="topbar">
+  <button class="icon-btn d-lg-none" data-open-sidebar aria-label="Open menu"><i class="bi bi-list"></i></button>
+  <h1 class="topbar-title">Settings</h1>
+</header>
+
+<section class="page-scroll">
+  <div class="page-column narrow">
+    <div class="panel">
+      <div class="panel-head"><h3>Language model</h3></div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Groq API key</div>
+          <div class="setting-help">Read from <code>GROQ_API_KEY</code> in <code>.env</code>. It never leaves the server.</div>
+        </div>
+        <span class="badge-state" id="keyState">…</span>
+      </div>
+      <div class="setting-row">
+        <div>
+          <label class="setting-label" for="modelSelect">Model</label>
+          <div class="setting-help">Any Groq chat model with tool use. <span id="modelSource"></span></div>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <select class="form-select form-select-sm" id="modelSelect" style="min-width: 240px"></select>
+          <button class="btn btn-sm btn-primary" id="saveModel">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Appearance</h3></div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Theme</div>
+          <div class="setting-help">Saved in this browser.</div>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Theme">
+          <button class="btn btn-outline-secondary" data-theme-set="light"><i class="bi bi-sun"></i> Light</button>
+          <button class="btn btn-outline-secondary" data-theme-set="dark"><i class="bi bi-moon-stars"></i> Dark</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>Tools the assistant can use</h3></div>
+      <div class="tool-grid" id="toolGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h3>System</h3></div>
+      <dl class="kv" id="systemInfo"></dl>
+    </div>
+
+    <div class="panel danger-zone">
+      <div class="panel-head"><h3>Conversation history</h3></div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Clear all conversations</div>
+          <div class="setting-help">Deletes every chat. Tasks, notes, reminders and the tool log are kept.</div>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" id="clearAll"><i class="bi bi-trash3"></i> Clear history</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}
